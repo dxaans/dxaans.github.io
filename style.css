@@ -328,16 +328,8 @@ main {
   text-decoration: underline;
 }
 
-/* RESPONSIVE ADJUSTMENTS */
-@media (max-width: 768px) {
-  .bestsellers,
-  .allproducts {
-    flex: 0 0 100%;
-  }
-
   .product_banner {
     padding: 40px 20px;
     align-items: center;
     text-align: center;
   }
-}
