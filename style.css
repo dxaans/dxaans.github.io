@@ -1,14 +1,22 @@
 * {
   box-sizing: border-box;
-} /* asterisk means it applies universally */
+}
 
 body {
   margin: 0;
   padding: 0;
   background-color: rgb(238, 227, 227);
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
+main {
+  flex: 1;
+}
+
+/* TOP & HEADER BANNERS */
 .top_banner {
   background-color: rgb(225, 241, 253);
   color: rgb(96, 94, 72);
@@ -25,97 +33,57 @@ body {
   border-color: rgb(174, 203, 224);
 }
 
-/**************************************************************/
-
 .title_banner {
   background-color: rgb(193, 216, 240);
   color: rgb(242, 249, 255);
   position: relative;
-  text-decoration: none;
-  padding: 2px 5px;
+  padding: 15px 10px;
   display: flex;
-  height: 12vh;
+  min-height: 12vh;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   width: 100%;
   font-family: serif;
-  border-right-width: 8px;
-  border-left-width: 8px;
-  border-top-width: 0px;
-  border-bottom-width: 0px;
-  border-color: rgb(155, 184, 214);
-  border-style: solid;
+  border-left: 8px solid rgb(155, 184, 214);
+  border-right: 8px solid rgb(155, 184, 214);
 }
 
 .title_banner h1 {
   margin: 0;
-  white-space: nowrap;
+  text-align: center;
 }
 
 .logo_banner {
   background-color: rgb(193, 216, 240);
   position: relative;
-  padding-bottom: 10px;
+  padding: 10px;
   display: flex;
-  height: 8.5vh;
+  height: 12vh;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
   width: 100%;
-  border-right-width: 8px;
-  border-left-width: 8px;
-  border-top-width: 0px;
-  border-bottom-width: 0px;
-  border-color: rgb(155, 184, 214);
-  border-style: solid;
+  border-left: 8px solid rgb(155, 184, 214);
+  border-right: 8px solid rgb(155, 184, 214);
 }
 
 .logo_banner img {
-  height: 180%;
-  transform: translateY(-12px);
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
 }
 
-.slogan_banner {
-  background-image: url('https://img.magnific.com/free-vector/christmas-background-with-snowy-ice-texture_1048-19584.jpg?semt=ais_hybrid&w=740&q=80');
-  color: rgb(79, 116, 143);
-  text-decoration: underline;
-  font-size: 2rem;
-  padding: 10px 5px;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  justify-content: center;
-  display: flex;
-  font-style: italic;
-  font-weight: bold;
-  height: 30vh;
-  margin-top: 80px;
-  transition: transform 0.4s ease;
-}
-
-.slogan_banner:hover {
-  transform: scale(1.07);
-}
-
-/* NAV BAR STYLE CODE */
-/***************************************************************/
-
+/* NAV BAR */
 .nav_offset {
   background-color: rgb(139, 182, 207);
   font-family: serif;
   font-size: 1.25rem;
   display: flex;
-  flex-direction: row; /* how stuff is positioned, left 2 right */
   align-items: center;
   justify-content: center;
-  padding: 0.1rem;
-  border-right-width: 8px;
-  border-left-width: 8px;
-  border-bottom-width: 0px;
-  border-top-width: 0px;
-  border-color: rgb(118, 158, 181);
-  border-style: solid;
+  padding: 0.25rem;
+  border-left: 8px solid rgb(118, 158, 181);
+  border-right: 8px solid rgb(118, 158, 181);
 }
 
 .nav_list {
@@ -123,6 +91,8 @@ body {
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
 }
 
@@ -134,25 +104,21 @@ body {
 .menu,
 .end {
   color: #ebebeb;
-  text-decoration: none; /* removes underline */
-  display: inline-block; /* prevents font-size change from changing size of navbar, needed for transform:scale */
+  text-decoration: none;
+  display: inline-block;
   transition: transform 0.2s ease, color 0.2s ease;
-  padding: 0.75rem 3.5rem;
-}
-
-.end {
-  margin-right: 0;
+  padding: 0.75rem 2.5rem;
 }
 
 .dropdown:hover .enlarge,
 .enlarge:hover {
-  transform: scale(1.2); /* using transform:scale instead of changing font-size directly allows me to use transition effect */
+  transform: scale(1.15);
   color: white;
   text-decoration: underline;
   font-weight: bold;
 }
 
-/** DROPDOWN MENU STYLES **/
+/* DROPDOWN MENU */
 .dropdown-content {
   display: none;
   position: absolute;
@@ -185,21 +151,43 @@ body {
   display: block;
 }
 
-/**************************************************/
+/* SLOGAN & HERO PRODUCT BANNERS */
+.slogan_banner {
+  background-image: url('https://img.magnific.com/free-vector/christmas-background-with-snowy-ice-texture_1048-19584.jpg?semt=ais_hybrid&w=740&q=80');
+  background-size: cover;
+  background-position: center;
+  color: rgb(79, 116, 143);
+  text-decoration: underline;
+  font-size: 2rem;
+  padding: 20px;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  font-style: italic;
+  font-weight: bold;
+  min-height: 30vh;
+  margin-top: 60px;
+  text-align: center;
+  transition: transform 0.4s ease;
+}
+
+.slogan_banner:hover {
+  transform: scale(1.02);
+}
 
 .product_banner {
   position: relative;
   max-width: 950px;
-  min-height: 300px;
+  min-height: 350px;
   display: flex;
   background-color: rgb(255, 245, 215);
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 100px 20px 200px 420px;
-  margin-right: auto;
-  margin-left: auto;
-  margin-bottom: 50px;
+  padding: 60px 40px 60px 45%;
+  margin: 40px auto 50px auto;
   background-image: url('https://res.cloudinary.com/qgtffne9/image/upload/f_auto/q_auto/IMG_4803.png');
   background-size: cover;
   background-position: center;
@@ -209,7 +197,6 @@ body {
   font-weight: bold;
 }
 
-
 .shop_now_button {
   display: inline-block;
   background-color: white;
@@ -218,9 +205,8 @@ body {
   font-family: serif;
   font-size: 1.2rem;
   padding: 12px 28px;
-  border-width: 2px;
-  border-style: solid;
-  border-color: white;
+  margin-top: 15px;
+  border: 2px solid white;
   border-radius: 2px;
   font-weight: bold;
   transition: transform 0.1s ease, background-color 0.1s ease;
@@ -228,168 +214,130 @@ body {
 
 .shop_now_button:hover {
   background-color: rgb(255, 245, 215);
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
-.bestsellers-parent {
-  display: flex;
-  gap: 20px;
-  padding: 60px;
-  flex-wrap: wrap;
-}
-
-.bestsellers {
-  flex: 0 0 calc((100% - 40px) / 3);
-  aspect-ratio: 1 / 1;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 20px;
-  background-color: white;
-  border-width: 3px;
-  border-color: rgb(139, 182, 207);
-  border-style: solid;
-  text-align: center;
-  transition: transform 0.6s ease;
-  color: rgb(96, 94, 72);
-}
-
-.bestsellers img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.bestsellers h3 {
-  margin-top: 2px;
-  font-size: 1.5rem;
-}
-
-.bestsellers p {
-  margin-top: 1px;
-}
-
-.bestsellers:hover {
-  transform: scale(1.07);
-}
-
-.best_sellers_banner {
+/* SECTION HEADINGS */
+.best_sellers_banner,
+.all_products_banner {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 4rem;
+  font-size: 3.5rem;
   font-weight: bold;
-  max-width: 100%;
-  height: 12vh;
+  width: 100%;
   color: rgb(96, 94, 72);
-  padding-top: 40px;
+  padding: 40px 15px 10px 15px;
+  text-align: center;
 }
 
+/* PRODUCT GRIDS */
+.bestsellers-parent,
 .allproducts-parent {
   display: flex;
   gap: 20px;
-  padding: 60px; 
-  flex-wrap:wrap;
+  padding: 40px 60px;
+  flex-wrap: wrap;
 }
-        
+
+.bestsellers,
 .allproducts {
-  flex: 0 0 calc((100% - 40px) / 3); 
-  aspect-ratio: 1 / 1; 
-  min-width: 0;            
-  box-sizing: border-box; 
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
   padding: 20px;
   background-color: white;
-  border-width:3px;
-  border-color:rgb(139, 182, 207);
-  border-style:solid;
-  text-align:center;
-  transition: transform 0.6s ease;
-  color:rgb(96, 94, 72);
-}
-        
-.allproducts img{
-  width:100%;
-  height:auto;
-  object-fit:cover;
-}        
-
-.allproducts h3{
-  margin-top:2px;
-  font-size:1.5rem;
-}
-        
-.allproducts p{
-  margin-top:1px;
-}
-        
-.allproducts h2{
-  font-size:1rem;
-  text-decoration: line-through;
-  color:rgb(163, 55, 57);
-}
-        
-.allproducts:hover{
-  transform:scale(1.07);
-}
-        
-.all_products_banner {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:4rem;
-  font-weight:bold;
-  max-width:100%;
-  height:12vh;
+  border: 3px solid rgb(139, 182, 207);
+  text-align: center;
+  transition: transform 0.4s ease;
   color: rgb(96, 94, 72);
-  padding-top:40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-
-
-main {
-  flex: 1;
+.bestsellers img,
+.allproducts img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  margin-bottom: 12px;
 }
 
+.bestsellers h3,
+.allproducts h3 {
+  margin: 5px 0;
+  font-size: 1.5rem;
+}
+
+.bestsellers p,
+.allproducts p {
+  margin: 4px 0;
+}
+
+.allproducts h2 {
+  font-size: 1rem;
+  text-decoration: line-through;
+  color: rgb(163, 55, 57);
+  margin: 4px 0;
+}
+
+.bestsellers:hover,
+.allproducts:hover {
+  transform: scale(1.04);
+}
+
+/* BOTTOM BANNER & FOOTER */
 .bottom_banner {
   background-color: rgb(255, 245, 215);
   color: rgb(96, 94, 72);
   text-decoration: none;
   font-size: 1.3rem;
-  padding: 50px 15px 280px 15px;
-  max-width: 100%;
+  padding: 50px 15px 100px 15px;
+  width: 100%;
   display: flex;
   align-items: center;
   flex-direction: column;
   transition: transform 0.4s ease;
-  box-sizing: border-box;
-  overflow: hidden;
 }
 
 .bottom_banner:hover {
-  transform: scale(1.07);
+  transform: scale(1.02);
 }
 
-.footer a {
-  background-color: rgb(255, 245, 215);
-  color: rgb(96, 94, 72);
-  text-decoration: none;
-  font-size: 1rem;
-  padding: 10px 15px;
-  width: 100%;
-  justify-content: flex-start;
-  display: flex;
-}
-
+.footer a,
 .footer b {
   background-color: rgb(255, 245, 215);
   color: rgb(96, 94, 72);
   text-decoration: none;
-  font-size: 0.7rem;
-  padding: 8px 15px;
   width: 100%;
   justify-content: flex-start;
   display: flex;
 }
 
+.footer a {
+  font-size: 1rem;
+  padding: 10px 15px;
+}
+
+.footer b {
+  font-size: 0.75rem;
+  padding: 8px 15px;
+}
+
 .footer b:hover {
   text-decoration: underline;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .bestsellers,
+  .allproducts {
+    flex: 0 0 100%;
+  }
+
+  .product_banner {
+    padding: 40px 20px;
+    align-items: center;
+    text-align: center;
+  }
 }
