@@ -180,6 +180,7 @@ main {
 .product_banner {
   position: relative;
   max-width: 950px;
+  width:90%;
   min-height: 350px;
   display: flex;
   background-color: rgb(255, 245, 215);
