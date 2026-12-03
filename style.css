@@ -5,7 +5,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: rgb(246, 246, 231);
+  background-color: rgb(246, 243, 231);
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@ main {
   display: flex;
   font-style: italic;
   border-style: solid;
-  border-bottom-style: double;
+  border-bottom-style: none;
   border-width: 8px;
   border-color: rgb(174, 203, 224);
 }
@@ -293,23 +293,6 @@ main {
 }
 
 
-/* BOTTOM BANNER & FOOTER */
-.bottom_banner {
-  background-color: rgb(255, 245, 215);
-  color: rgb(96, 94, 72);
-  text-decoration: none;
-  font-size: 1.3rem;
-  padding: 50px 15px 100px 15px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  transition: transform 0.4s ease;
-}
-
-.bottom_banner:hover {
-  transform: scale(1.02);
-}
 
 .footer a,
 .footer b {
