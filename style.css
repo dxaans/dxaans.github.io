@@ -5,7 +5,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: rgb(238, 227, 227);
+  background-color: rgb(246, 246, 231);
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@ main {
 
 /* TOP & HEADER BANNERS */
 .top_banner {
-  background-color: rgb(225, 241, 253);
+  background-color: rgb(241, 251, 255);
   color: rgb(96, 94, 72);
   text-decoration: underline;
   font-size: 1rem;
@@ -34,10 +34,10 @@ main {
 }
 
 .title_banner {
-  background-color: rgb(193, 216, 240);
+  background-color: rgb(193, 220, 240);
   color: rgb(242, 249, 255);
   position: relative;
-  padding: 15px 10px;
+  padding-top: 15px;
   display: flex;
   min-height: 12vh;
   align-items: center;
@@ -55,11 +55,12 @@ main {
 }
 
 .logo_banner {
-  background-color: rgb(193, 216, 240);
+  background-color: rgb(193, 220, 240);
   position: relative;
-  padding: 10px;
+  padding-bottom: 10px;
+  padding-top: 0px;
   display: flex;
-  height: 12vh;
+  height: 15vh;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -128,7 +129,6 @@ main {
   background-color: rgb(139, 182, 207);
   min-width: 180px;
   z-index: 1000;
-  border-radius: 0 0 6px 6px;
   overflow: hidden;
 }
 
@@ -182,7 +182,7 @@ main {
   max-width: 95vw;
   width:90%;
   min-height: 350px;
-  height:90vh;
+  height: 90vh;
   display: flex;
   background-color: rgb(255, 245, 215);
   flex-direction: column;
@@ -208,8 +208,6 @@ main {
   font-size: 1.2rem;
   padding: 12px 28px;
   margin-top: 15px;
-  border: 2px solid white;
-  border-radius: 2px;
   font-weight: bold;
   transition: transform 0.1s ease, background-color 0.1s ease;
 }
@@ -237,24 +235,25 @@ main {
 .bestsellers-parent,
 .allproducts-parent {
   display: flex;
-  gap: 20px;
+  gap: 80px;
   padding: 40px 60px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .bestsellers,
 .allproducts {
-  flex: 0 0 calc((100% - 40px) / 3);
+  flex: 0 1 300px;
   min-width: 0;
-  padding: 20px;
-  background-color: white;
-  border: 3px solid rgb(139, 182, 207);
+  padding: 30px;
+  background-color: rgb(255, 255, 255);
+  border: 3px solid rgb(255, 255, 255);
   text-align: center;
-  transition: transform 0.4s ease;
   color: rgb(96, 94, 72);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: background-color 0.7s ease;
 }
 
 .bestsellers img,
@@ -263,6 +262,16 @@ main {
   height: 250px;
   object-fit: contain;
   margin-bottom: 12px;
+  transition: transform 0.7s ease;
+}
+
+.bestsellers:hover img, .allproducts:hover img { 
+  transform: scale(1.07); 
+}
+
+.bestsellers:hover,
+.allproducts:hover {
+  background-color: rgb(242, 252, 255);
 }
 
 .bestsellers h3,
@@ -283,10 +292,6 @@ main {
   margin: 4px 0;
 }
 
-.bestsellers:hover,
-.allproducts:hover {
-  transform: scale(1.04);
-}
 
 /* BOTTOM BANNER & FOOTER */
 .bottom_banner {
