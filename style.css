@@ -327,9 +327,3 @@ main {
 .footer b:hover {
   text-decoration: underline;
 }
-
-  .product_banner {
-    padding: 40px 20px;
-    align-items: center;
-    text-align: center;
-  }
